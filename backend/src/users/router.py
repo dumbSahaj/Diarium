@@ -1,11 +1,10 @@
-
-
 from fastapi import APIRouter, Depends, HTTPException,status,Request
 from sqlalchemy.orm import Session
 from src.utils.db import get_db
 from src.utils.settings import settings
 from src.users import controller
 from uuid import UUID
+
 from src.users.dtos import UserSchema, LoginSchema, UserResponseSchema
 from src.users.models import UserModel
 
