@@ -18,12 +18,12 @@ def verify_token(request: Request, db: Session):
 
         data = jwt.decode(token, settings.SECRET_KEY, settings.ALGORITHM)
 
-        user_id = data.get("_id")
+        user_id = data.get("sub")
 
-        user = db.query(UserModel).filter(UserModel.id == user_id).first()
+        user = db.query(UserModel).filter(UserModel.uuid == user_id).first()
         if not user:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="who are u again?")
 
         return user
     except InvalidTokenError:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="either invalid token or ur time's up nig..")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="either invalid token or ur time's up login again")
